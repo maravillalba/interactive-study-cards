@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCards · Programación III — TUP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar">
+    <div class="navbar__logo">
+      <span class="dot dot--pink"></span>
+      EduCards
+      <span class="dot dot--green"></span>
+    </div>
+    <ul class="navbar__links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#memory-cards">Tarjetas</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       SECCIÓN HERO (encabezado principal)
+  ============================================================ -->
+  <header class="hero" id="inicio">
+    <!-- Círculos decorativos de fondo (estilo pupbar) -->
+    <div class="blob blob--pink  blob--1"></div>
+    <div class="blob blob--green blob--2"></div>
+    <div class="blob blob--yellow blob--3"></div>
+    <div class="blob blob--pink  blob--4"></div>
+    <div class="blob blob--green blob--5"></div>
+
+    <div class="hero__contenido">
+      <p class="hero__etiqueta">🎓 TUP · Programación III · Parcial 2026</p>
+      <h1 class="hero__titulo">
+        ¡ACTIVÁ TU<br />
+        <span class="hero__titulo--resaltado">MENTE!</span>
+      </h1>
+      <p class="hero__descripcion">
+        Dominá <strong>Internet, HTML, CSS, Responsive Design y JavaScript</strong>
+        con Memory Cards interactivas y un Quiz con cronómetro.
+        ¡Cátedra Albornoz Lucas Ariel!
+      </p>
+      <div class="hero__botones">
+        <a href="#memory-cards" class="btn btn--primario">Ver Tarjetas 🃏</a>
+        <a href="#quiz" class="btn btn--contorno">Iniciar Quiz ⚡</a>
+      </div>
+    </div>
+
+    <!-- Pastillas de estadísticas -->
+    <div class="hero__estadisticas">
+      <div class="pastilla">📚 50 Conceptos</div>
+      <div class="pastilla">🔄 Selección Aleatoria</div>
+      <div class="pastilla">⏱ 30s por Pregunta</div>
+      <div class="pastilla">🏆 Puntaje en Vivo</div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECCIÓN "CÓMO FUNCIONA"
+  ============================================================ -->
+  <section class="como-funciona">
+    <h2 class="titulo-seccion">¿CÓMO FUNCIONA?</h2>
+    <div class="pasos-grid">
+
+      <div class="paso-card">
+        <div class="paso-card__icono">🧠</div>
+        <h3 class="paso-card__titulo">Memory Cards</h3>
+        <p class="paso-card__desc">Hacé clic en cada tarjeta para revelar la respuesta con una animación 3D de giro. ¡10
+          tarjetas aleatorias cada vez!</p>
+      </div>
+
+      <div class="paso-card">
+        <div class="paso-card__icono">🎯</div>
+        <h3 class="paso-card__titulo">Quiz Interactivo</h3>
+        <p class="paso-card__desc">Respondé preguntas de opción múltiple contra el reloj. ¡30 segundos por pregunta o se
+          marca incorrecta!</p>
+      </div>
+
+      <div class="paso-card">
+        <div class="paso-card__icono">📊</div>
+        <h3 class="paso-card__titulo">Tu Resultado</h3>
+        <p class="paso-card__desc">Al terminar el quiz, ves cuántas respuestas acertaste junto a un resumen de tus
+          errores para repasar.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN MEMORY CARDS
+  ============================================================ -->
+  <section class="memory-seccion" id="memory-cards">
+    <div class="blob blob--yellow blob--mem-1"></div>
+    <div class="blob blob--pink  blob--mem-2"></div>
+
+    <div class="memory-cabecera">
+      <h2 class="titulo-seccion">MEMORY CARDS 🃏</h2>
+      <p class="memory-cabecera__desc">
+        Hacé clic en cada tarjeta para girarla y ver la respuesta.
+        Se seleccionan <strong>10 tarjetas al azar</strong> de las 50 disponibles.
+      </p>
+      <button id="btn-nuevas-tarjetas" class="btn btn--primario">
+        🔀 Nuevas Tarjetas Aleatorias
+      </button>
+    </div>
+
+    <!-- Las tarjetas se generan dinámicamente con JavaScript -->
+    <div class="tarjetas-grid" id="contenedor-tarjetas">
+      <!-- JS inserta aquí las 10 flip-cards -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECCIÓN QUIZ INTERACTIVO
+  ============================================================ -->
+  <section class="quiz-seccion" id="quiz">
+    <div class="blob blob--green  blob--quiz-1"></div>
+    <div class="blob blob--pink   blob--quiz-2"></div>
+
+    <h2 class="titulo-seccion">QUIZ INTERACTIVO ⚡</h2>
+
+    <!-- PANTALLA DE INICIO DEL QUIZ -->
+    <div id="quiz-inicio" class="quiz-panel quiz-panel--inicio">
+      <div class="quiz-inicio-icono">🚀</div>
+      <h3>¿Listo para el desafío?</h3>
+      <p>Vas a responder <strong>10 preguntas aleatorias</strong> del temario completo.<br />
+        Tenés <strong>30 segundos</strong> por pregunta. ¡Buena suerte!</p>
+      <button id="btn-iniciar-quiz" class="btn btn--primario btn--grande">
+        ¡Empezar Quiz!
+      </button>
+    </div>
+
+    <!-- PANTALLA DE PREGUNTA ACTIVA -->
+    <div id="quiz-pregunta" class="quiz-panel quiz-panel--pregunta" hidden>
+
+      <!-- Barra de progreso y cronómetro -->
+      <div class="quiz-meta">
+        <span id="quiz-contador" class="quiz-meta__contador">Pregunta 1 / 10</span>
+        <div class="quiz-temporizador" id="quiz-temporizador-contenedor">
+          <span class="temporizador-icono">⏱</span>
+          <span id="quiz-tiempo" class="temporizador-numero">30</span>
+          <div class="temporizador-barra-fondo">
+            <div class="temporizador-barra-progreso" id="barra-tiempo"></div>
+          </div>
+        </div>
+        <span id="quiz-puntaje-vivo" class="quiz-meta__puntaje">✅ 0</span>
+      </div>
+
+      <div class="quiz-pregunta-caja" id="quiz-pregunta-texto">
+        <!-- Texto de la pregunta se inserta con JS -->
+      </div>
+
+      <div class="quiz-opciones" id="quiz-opciones-contenedor">
+        <!-- Botones de opciones se insertan con JS -->
+      </div>
+
+      <div id="quiz-feedback" class="quiz-feedback" hidden>
+        <!-- Mensaje de correcto/incorrecto -->
+      </div>
+
+      <button id="btn-siguiente-pregunta" class="btn btn--primario btn--siguiente" hidden>
+        Siguiente →
+      </button>
+
+    </div>
+
+    <!-- PANTALLA DE RESULTADOS FINALES -->
+    <div id="quiz-resultado" class="quiz-panel quiz-panel--resultado" hidden>
+      <div id="resultado-emoji" class="resultado-emoji">🏆</div>
+      <h3 id="resultado-titulo" class="resultado-titulo">¡Excelente!</h3>
+      <div class="resultado-puntaje-grande" id="resultado-puntaje-texto">
+        <!-- "8 / 10 correctas" -->
+      </div>
+      <div class="resultado-barra-fondo">
+        <div class="resultado-barra-relleno" id="resultado-barra-relleno"></div>
+      </div>
+      <div id="resultado-resumen" class="resultado-resumen">
+        <!-- Lista de preguntas con resultado -->
+      </div>
+      <div class="resultado-botones">
+        <button id="btn-reiniciar-quiz" class="btn btn--primario">🔁 Jugar de Nuevo</button>
+        <a href="#memory-cards" class="btn btn--contorno">📚 Repasar Tarjetas</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="blob blob--pink blob--footer-1"></div>
+    <div class="footer__contenido">
+      <div class="footer__logo">
+        <span class="dot dot--pink"></span>
+        EduCards
+        <span class="dot dot--green"></span>
+      </div>
+      <p class="footer__info">
+        📚 TUP · Programación III · Cátedra: TUP Albornoz Lucas Ariel · 2026
+      </p>
+      <p class="footer__copy">Hecho con 💛 para estudiar mejor</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

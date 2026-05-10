@@ -1,0 +1,814 @@
+/* ================================================================
+   EDUCARDS · styles.css
+   Paleta inspirada en pupbar: crema, rosa chicle, verde menta,
+   amarillo suave. Tipografía: Paytone One (títulos) + Nunito (cuerpo)
+   Mobile-first · CSS Grid + Flexbox
+================================================================ */
+
+/* ──────────────────────────────────────────
+   1. VARIABLES (Design Tokens)
+────────────────────────────────────────── */
+:root {
+  /* Colores principales — extraídos de la imagen adjunta */
+  --color-fondo:         #FEFCE8;   /* crema muy suave (fondo general) */
+  --color-blanco:        #FFFFFF;
+  --color-rosa:          #F472B6;   /* rosa chicle (botones primarios) */
+  --color-rosa-claro:    #FDE8F3;   /* rosa muy suave (frentes de tarjeta) */
+  --color-verde:         #4ADE80;   /* verde menta */
+  --color-verde-claro:   #DCFCE7;
+  --color-amarillo:      #FDE047;   /* amarillo pastel */
+  --color-amarillo-claro:#FEF9C3;
+  --color-azul-oscuro:   #1E293B;   /* texto principal */
+  --color-gris:          #64748B;   /* texto secundario */
+  --color-gris-linea:    #E2E8F0;   /* separadores */
+
+  /* Colores de estado para el quiz */
+  --color-correcto:      #22C55E;
+  --color-incorrecto:    #EF4444;
+  --color-neutro:        #94A3B8;
+
+  /* Tipografía */
+  --fuente-titulo:       'Paytone One', sans-serif;
+  --fuente-cuerpo:       'Nunito', sans-serif;
+
+  /* Espaciado base */
+  --espacio-xs:   4px;
+  --espacio-sm:   8px;
+  --espacio-md:  16px;
+  --espacio-lg:  24px;
+  --espacio-xl:  40px;
+  --espacio-2xl: 64px;
+
+  /* Bordes y sombras */
+  --radio-sm:     8px;
+  --radio-md:    16px;
+  --radio-lg:    24px;
+  --radio-xl:    32px;
+  --radio-full:  9999px;
+  --sombra-card: 0 4px 20px rgba(0,0,0,0.08);
+  --sombra-hover: 0 8px 32px rgba(0,0,0,0.14);
+}
+
+/* ──────────────────────────────────────────
+   2. RESET Y BASE
+────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-azul-oscuro);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a { text-decoration: none; color: inherit; }
+
+/* ──────────────────────────────────────────
+   3. BLOBS DECORATIVOS (círculos de fondo)
+   Replican el estilo visual de la imagen
+────────────────────────────────────────── */
+.blob {
+  position: absolute;
+  border-radius: var(--radio-full);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+.blob--pink   { background: var(--color-rosa); }
+.blob--green  { background: var(--color-verde); }
+.blob--yellow { background: var(--color-amarillo); }
+
+/* Tamaños variados para naturalidad */
+.blob--1  { width:220px; height:220px; top:-60px;   left:-80px; }
+.blob--2  { width:140px; height:140px; top: 80px;   right:-40px; }
+.blob--3  { width:180px; height:180px; bottom: 0;   left: 30%; }
+.blob--4  { width: 90px; height: 90px; top:200px;   left: 60%; }
+.blob--5  { width:110px; height:110px; bottom:60px; right:10%; }
+
+.blob--mem-1 { width:200px; height:200px; top:-50px;  right:-60px; }
+.blob--mem-2 { width:120px; height:120px; bottom:20px; left:-30px; }
+
+.blob--quiz-1 { width:160px; height:160px; top:-40px;   left:-50px; }
+.blob--quiz-2 { width:100px; height:100px; bottom:40px; right:-20px; }
+.blob--footer-1 { width:180px; height:180px; top:-40px; left:-60px; }
+
+/* Puntos decorativos del logo */
+.dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: var(--radio-full);
+}
+.dot--pink  { background: var(--color-rosa); }
+.dot--green { background: var(--color-verde); }
+
+/* ──────────────────────────────────────────
+   4. BOTONES
+────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+  padding: 12px 24px;
+  border-radius: var(--radio-full);
+  font-family: var(--fuente-cuerpo);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  text-decoration: none;
+}
+.btn:hover  { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+.btn:active { transform: translateY(0); }
+
+.btn--primario {
+  background: var(--color-rosa);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(244,114,182,0.4);
+}
+.btn--primario:hover { background: #e55aaa; }
+
+.btn--contorno {
+  background: transparent;
+  color: var(--color-azul-oscuro);
+  border: 2.5px solid var(--color-azul-oscuro);
+}
+.btn--contorno:hover { background: var(--color-amarillo); border-color: var(--color-amarillo); }
+
+.btn--grande { padding: 16px 36px; font-size: 1.1rem; }
+.btn--siguiente { margin-top: var(--espacio-lg); align-self: flex-end; }
+
+/* ──────────────────────────────────────────
+   5. TÍTULOS DE SECCIÓN
+────────────────────────────────────────── */
+.titulo-seccion {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-align: center;
+  color: var(--color-azul-oscuro);
+  margin-bottom: var(--espacio-lg);
+  letter-spacing: -0.5px;
+}
+
+/* ──────────────────────────────────────────
+   6. NAVBAR
+────────────────────────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--espacio-md) var(--espacio-xl);
+  background: rgba(254,252,232,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--color-gris-linea);
+}
+
+.navbar__logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  color: var(--color-azul-oscuro);
+}
+
+.navbar__links {
+  list-style: none;
+  display: flex;
+  gap: var(--espacio-xl);
+}
+.navbar__links a {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-gris);
+  transition: color 0.15s;
+}
+.navbar__links a:hover { color: var(--color-rosa); }
+
+/* ──────────────────────────────────────────
+   7. HERO
+────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--espacio-2xl) var(--espacio-lg);
+  overflow: hidden;
+}
+
+.hero__contenido { position: relative; z-index: 1; max-width: 700px; }
+
+.hero__etiqueta {
+  display: inline-block;
+  background: var(--color-verde-claro);
+  color: var(--color-azul-oscuro);
+  padding: 6px 18px;
+  border-radius: var(--radio-full);
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: var(--espacio-lg);
+  letter-spacing: 0.4px;
+}
+
+.hero__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  line-height: 1.05;
+  color: var(--color-azul-oscuro);
+  margin-bottom: var(--espacio-md);
+}
+
+.hero__titulo--resaltado {
+  /* Efecto de relleno amarillo igual que en la imagen (GET Y_UR GROOM ON) */
+  -webkit-text-stroke: 3px var(--color-azul-oscuro);
+  color: var(--color-amarillo);
+  paint-order: stroke fill;
+}
+
+.hero__descripcion {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  color: var(--color-gris);
+  max-width: 560px;
+  margin: 0 auto var(--espacio-xl);
+}
+.hero__descripcion strong { color: var(--color-azul-oscuro); }
+
+.hero__botones {
+  display: flex;
+  gap: var(--espacio-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Pastillas de estadísticas */
+.hero__estadisticas {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+  justify-content: center;
+  margin-top: var(--espacio-2xl);
+}
+.pastilla {
+  background: var(--color-blanco);
+  border: 2px solid var(--color-gris-linea);
+  border-radius: var(--radio-full);
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-azul-oscuro);
+  box-shadow: var(--sombra-card);
+}
+
+/* ──────────────────────────────────────────
+   8. CÓMO FUNCIONA
+────────────────────────────────────────── */
+.como-funciona {
+  padding: var(--espacio-2xl) var(--espacio-lg);
+  background: var(--color-blanco);
+}
+
+.pasos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--espacio-lg);
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.paso-card {
+  background: var(--color-fondo);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-xl);
+  text-align: center;
+  border: 2px solid var(--color-gris-linea);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.paso-card:hover { transform: translateY(-6px); box-shadow: var(--sombra-hover); }
+
+.paso-card__icono {
+  font-size: 2.8rem;
+  margin-bottom: var(--espacio-md);
+}
+.paso-card__titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.15rem;
+  margin-bottom: var(--espacio-sm);
+}
+.paso-card__desc { font-size: 0.9rem; color: var(--color-gris); }
+
+/* ──────────────────────────────────────────
+   9. MEMORY CARDS SECTION
+────────────────────────────────────────── */
+.memory-seccion {
+  position: relative;
+  padding: var(--espacio-2xl) var(--espacio-lg);
+  overflow: hidden;
+}
+
+.memory-cabecera {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto var(--espacio-2xl);
+}
+.memory-cabecera__desc {
+  color: var(--color-gris);
+  margin-bottom: var(--espacio-lg);
+}
+
+/* Grid de tarjetas — Mobile first */
+.tarjetas-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--espacio-lg);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ──────────────────────────────────────────
+   10. FLIP CARD (efecto 3D)
+
+   ESTRATEGIA DE ALTURA DINÁMICA:
+   - El wrapper .flip-card NO tiene altura fija.
+   - Dos caras (.frente y .reverso) son position:absolute
+     y se superponen. Para que el wrapper "crezca" con el
+     contenido, usamos un div invisible .flip-card__espaciador
+     que replica la altura de la cara más alta.
+   - JS calcula cuál cara es más alta y ajusta el espaciador.
+────────────────────────────────────────── */
+.flip-card {
+  /* Sin height fija — crece según contenido */
+  cursor: pointer;
+  perspective: 1200px;
+  /* Necesitamos que el grid respete la altura calculada */
+}
+
+.flip-card__interior {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radio-lg);
+}
+
+/* Clase que se activa al girar */
+.flip-card--girada .flip-card__interior {
+  transform: rotateY(180deg);
+}
+
+/* Frente y reverso comparten estilo base */
+.flip-card__frente,
+.flip-card__reverso {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radio-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;        /* alineación desde arriba para textos largos */
+  padding: var(--espacio-lg);
+  text-align: center;
+  box-shadow: var(--sombra-card);
+  border: 2.5px solid transparent;
+  overflow: hidden;                   /* nunca desborda */
+}
+
+/* Frente: fondo rosa suave + ícono */
+.flip-card__frente {
+  background: var(--color-rosa-claro);
+  border-color: var(--color-rosa);
+  justify-content: center;           /* frente centrado verticalmente */
+}
+.flip-card__frente:hover { border-color: var(--color-rosa); }
+
+.flip-card__frente-icono {
+  font-size: 1.8rem;
+  margin-bottom: var(--espacio-sm);
+  flex-shrink: 0;
+}
+.flip-card__frente-pregunta {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: var(--color-azul-oscuro);
+  line-height: 1.45;
+  /* Permite que el texto fluya sin cortar */
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.flip-card__frente-hint {
+  margin-top: var(--espacio-sm);
+  font-size: 0.72rem;
+  color: var(--color-rosa);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Reverso: fondo verde suave → se ve al girar */
+.flip-card__reverso {
+  background: var(--color-verde-claro);
+  border-color: var(--color-verde);
+  transform: rotateY(180deg);
+  justify-content: flex-start;
+  padding-top: var(--espacio-md);
+  /* Scroll si el contenido es extremadamente largo */
+  overflow-y: auto;
+}
+.flip-card__reverso-icono {
+  font-size: 1.4rem;
+  margin-bottom: var(--espacio-xs);
+  flex-shrink: 0;
+}
+.flip-card__reverso-respuesta {
+  font-size: 0.82rem;
+  color: var(--color-azul-oscuro);
+  line-height: 1.55;
+  font-weight: 600;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  text-align: left;                  /* texto largo se lee mejor alineado a la izquierda */
+}
+
+/* ── Espaciador invisible para dar altura dinámica al wrapper ── */
+/* JS inserta este div con la altura calculada del contenido más alto */
+.flip-card__espaciador {
+  visibility: hidden;    /* invisible pero ocupa espacio real */
+  pointer-events: none;
+  padding: var(--espacio-lg);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  font-weight: 800;
+  /* Replica el contenido del frente para calcular altura */
+}
+.flip-card__espaciador--reverso {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+/* ──────────────────────────────────────────
+   11. QUIZ SECTION
+────────────────────────────────────────── */
+.quiz-seccion {
+  position: relative;
+  padding: var(--espacio-2xl) var(--espacio-lg);
+  background: var(--color-blanco);
+  overflow: hidden;
+}
+
+.quiz-panel {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Panel inicio */
+.quiz-panel--inicio {
+  text-align: center;
+  background: var(--color-fondo);
+  border-radius: var(--radio-xl);
+  padding: var(--espacio-2xl);
+  border: 2px solid var(--color-gris-linea);
+  box-shadow: var(--sombra-card);
+}
+.quiz-inicio-icono { font-size: 4rem; margin-bottom: var(--espacio-lg); }
+.quiz-panel--inicio h3 {
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  margin-bottom: var(--espacio-md);
+}
+.quiz-panel--inicio p { color: var(--color-gris); margin-bottom: var(--espacio-xl); }
+
+/* Panel pregunta activa */
+.quiz-panel--pregunta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-lg);
+}
+
+/* Meta barra: contador + cronómetro + puntaje */
+.quiz-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+  background: var(--color-fondo);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-md) var(--espacio-lg);
+  border: 2px solid var(--color-gris-linea);
+}
+.quiz-meta__contador { font-weight: 800; font-size: 0.95rem; }
+.quiz-meta__puntaje  { font-weight: 800; font-size: 0.95rem; color: var(--color-correcto); }
+
+/* Temporizador */
+.quiz-temporizador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-sm);
+}
+.temporizador-icono { font-size: 1rem; }
+.temporizador-numero {
+  font-family: var(--fuente-titulo);
+  font-size: 1.4rem;
+  min-width: 36px;
+  text-align: center;
+  transition: color 0.3s;
+}
+.temporizador-numero--urgente { color: var(--color-incorrecto); animation: latido 0.5s infinite; }
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+.temporizador-barra-fondo {
+  width: 100px;
+  height: 8px;
+  background: var(--color-gris-linea);
+  border-radius: var(--radio-full);
+  overflow: hidden;
+}
+.temporizador-barra-progreso {
+  height: 100%;
+  background: var(--color-verde);
+  border-radius: var(--radio-full);
+  width: 100%;
+  transition: width 1s linear, background 0.3s;
+}
+.temporizador-barra-progreso--urgente { background: var(--color-incorrecto); }
+
+/* Caja de la pregunta */
+.quiz-pregunta-caja {
+  background: var(--color-fondo);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-xl);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-azul-oscuro);
+  border: 2px solid var(--color-gris-linea);
+  line-height: 1.5;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Grid de opciones */
+.quiz-opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-md);
+}
+
+.opcion-btn {
+  background: var(--color-blanco);
+  border: 2.5px solid var(--color-gris-linea);
+  border-radius: var(--radio-md);
+  padding: var(--espacio-md) var(--espacio-lg);
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-azul-oscuro);
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, transform 0.18s;
+  text-align: left;
+  line-height: 1.4;
+}
+.opcion-btn:hover:not(:disabled) {
+  border-color: var(--color-rosa);
+  background: var(--color-rosa-claro);
+  transform: translateY(-2px);
+}
+.opcion-btn:disabled { cursor: default; }
+
+/* Estados de respuesta */
+.opcion-btn--correcta {
+  background: #dcfce7 !important;
+  border-color: var(--color-correcto) !important;
+  color: #166534 !important;
+}
+.opcion-btn--incorrecta {
+  background: #fee2e2 !important;
+  border-color: var(--color-incorrecto) !important;
+  color: #991b1b !important;
+}
+.opcion-btn--correcta-revelar {
+  background: #dcfce7 !important;
+  border-color: var(--color-correcto) !important;
+}
+
+/* Feedback debajo de opciones */
+.quiz-feedback {
+  border-radius: var(--radio-md);
+  padding: var(--espacio-md) var(--espacio-lg);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.quiz-feedback--correcto {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid var(--color-correcto);
+}
+.quiz-feedback--incorrecto {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid var(--color-incorrecto);
+}
+.quiz-feedback--tiempo {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 2px solid var(--color-amarillo);
+}
+
+/* Panel de resultado */
+.quiz-panel--resultado {
+  text-align: center;
+  background: var(--color-fondo);
+  border-radius: var(--radio-xl);
+  padding: var(--espacio-2xl);
+  border: 2px solid var(--color-gris-linea);
+  box-shadow: var(--sombra-card);
+}
+.resultado-emoji { font-size: 4rem; margin-bottom: var(--espacio-md); }
+.resultado-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: 2rem;
+  margin-bottom: var(--espacio-md);
+}
+.resultado-puntaje-grande {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: var(--color-rosa);
+  margin-bottom: var(--espacio-lg);
+}
+.resultado-barra-fondo {
+  background: var(--color-gris-linea);
+  border-radius: var(--radio-full);
+  height: 16px;
+  max-width: 400px;
+  margin: 0 auto var(--espacio-xl);
+  overflow: hidden;
+}
+.resultado-barra-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-verde), var(--color-rosa));
+  border-radius: var(--radio-full);
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+/* Resumen de preguntas */
+.resultado-resumen {
+  margin-bottom: var(--espacio-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm);
+  text-align: left;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.resumen-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-sm);
+  background: var(--color-blanco);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-sm) var(--espacio-md);
+  font-size: 0.85rem;
+  border-left: 4px solid var(--color-gris-linea);
+}
+.resumen-item--correcto { border-color: var(--color-correcto); }
+.resumen-item--incorrecto { border-color: var(--color-incorrecto); }
+.resumen-item__icono { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+.resumen-item__texto { color: var(--color-gris); line-height: 1.4; }
+.resumen-item__texto strong { color: var(--color-azul-oscuro); display: block; }
+
+.resultado-botones {
+  display: flex;
+  gap: var(--espacio-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ──────────────────────────────────────────
+   12. FOOTER
+────────────────────────────────────────── */
+.footer {
+  position: relative;
+  background: var(--color-azul-oscuro);
+  color: #fff;
+  padding: var(--espacio-2xl) var(--espacio-lg);
+  overflow: hidden;
+  text-align: center;
+}
+.footer .blob { opacity: 0.12; }
+.footer__contenido { position: relative; z-index: 1; }
+
+.footer__logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-xs);
+  margin-bottom: var(--espacio-md);
+}
+.footer__info { color: #94a3b8; font-size: 0.9rem; margin-bottom: var(--espacio-sm); }
+.footer__copy { color: #64748b; font-size: 0.85rem; }
+
+/* ──────────────────────────────────────────
+   13. ANIMACIÓN DE ENTRADA (fade-in suave)
+────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.flip-card {
+  animation: fadeInUp 0.4s ease both;
+}
+/* Retraso escalonado para las 10 tarjetas */
+.flip-card:nth-child(1)  { animation-delay: 0.05s; }
+.flip-card:nth-child(2)  { animation-delay: 0.10s; }
+.flip-card:nth-child(3)  { animation-delay: 0.15s; }
+.flip-card:nth-child(4)  { animation-delay: 0.20s; }
+.flip-card:nth-child(5)  { animation-delay: 0.25s; }
+.flip-card:nth-child(6)  { animation-delay: 0.30s; }
+.flip-card:nth-child(7)  { animation-delay: 0.35s; }
+.flip-card:nth-child(8)  { animation-delay: 0.40s; }
+.flip-card:nth-child(9)  { animation-delay: 0.45s; }
+.flip-card:nth-child(10) { animation-delay: 0.50s; }
+
+/* ──────────────────────────────────────────
+   14. RESPONSIVE — Mobile First
+────────────────────────────────────────── */
+
+/* Móvil por defecto — ya está configurado arriba */
+
+/* Tablet (≥ 576px) */
+@media (min-width: 576px) {
+  .tarjetas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet grande (≥ 768px) */
+@media (min-width: 768px) {
+  .tarjetas-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .quiz-opciones {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Desktop (≥ 1024px) */
+@media (min-width: 1024px) {
+  .tarjetas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .flip-card {
+    height: 300px;
+  }
+}
+
+/* Móvil pequeño: opciones en columna */
+@media (max-width: 500px) {
+  .quiz-opciones {
+    grid-template-columns: 1fr;
+  }
+  .navbar__links {
+    gap: var(--espacio-md);
+    font-size: 0.82rem;
+  }
+  .hero__titulo {
+    font-size: 2.6rem;
+  }
+  .quiz-meta {
+    flex-direction: column;
+    text-align: center;
+  }
+}
